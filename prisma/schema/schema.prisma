@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("postgresql://user:pass@localhost:5432/escola?schema=public")
+}
+
+model Aluno {
+  id    Int    @id @default(autoincrement())
+  nome  String
+  email String @unique
+  idade Int
+}
+
+model Professor {
+  id    Int    @id @default(autoincrement())
+  nome  String
+  email String @unique
+  idade Int
+}
