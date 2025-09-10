@@ -7,13 +7,10 @@ export async function listarProfessores(req, res) {
 
 export async function criarProfessor(req, res) {
   const { nome, email, idade } = req.body;
-  if (!nome || !email || !idade) {
-    return res.status(400).json({ erro: 'nome, email e idade são obrigatórios' });
-  }
+  if (!nome || !email || !idade) return res.status(400).json({ erro: 'nome, email e idade são obrigatórios' });
   const idadeNum = Number(idade);
-  if (!Number.isInteger(idadeNum) || idadeNum < 0) {
-    return res.status(400).json({ erro: 'idade inválida' });
-  }
+  if (!Number.isInteger(idadeNum) || idadeNum < 0) return res.status(400).json({ erro: 'idade inválida' });
+
   try {
     const novo = await prisma.professor.create({ data: { nome, email, idade: idadeNum } });
     return res.status(201).json(novo);
@@ -35,7 +32,7 @@ export async function atualizarProfessor(req, res) {
 
     const atualizado = await prisma.professor.update({
       where: { id },
-      data: { ...(nome && { nome }), ...(email && { email }) },
+      data: { ...(nome && { nome }), ...(email && { email }) }
     });
     return res.json(atualizado);
   } catch (e) {
@@ -47,6 +44,7 @@ export async function atualizarProfessor(req, res) {
 export async function excluirProfessor(req, res) {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ erro: 'ID inválido' });
+
   try {
     await prisma.professor.delete({ where: { id } });
     return res.status(204).send();

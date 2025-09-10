@@ -1,20 +1,26 @@
 import { Router } from 'express';
 import {
-  listarAlunos, criarAluno, atualizarAluno, excluirAluno
+  listarAlunos,
+  criarAluno,
+  atualizarAluno,
+  excluirAluno
 } from '../controllers/alunoController.js';
 import {
-  listarProfessores, criarProfessor, atualizarProfessor, excluirProfessor
+  listarProfessores,
+  criarProfessor,
+  atualizarProfessor,
+  excluirProfessor
 } from '../controllers/professorController.js';
 
 const router = Router();
 
-// Alunos
+// Rotas Alunos
 router.get('/alunos', listarAlunos);
 router.post('/alunos', criarAluno);
 router.put('/alunos/:id', atualizarAluno);
 router.delete('/alunos/:id', excluirAluno);
 
-// Professores
+// Rotas Professores
 router.get('/professores', listarProfessores);
 router.post('/professores', criarProfessor);
 router.put('/professores/:id', atualizarProfessor);
